@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ECE7DC"/>
+      <stop offset="100%" stop-color="#C8BFA9"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C8BFA9" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#161614" flood-opacity="0.14"/>
+    </filter>
+    <filter id="filmGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="faintNoise"/>
+    </filter>
+    
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <g filter="url(#filmGrain)">
+    
+          <!-- Arched architectural studio windows & floor cast light -->
+          <path d="M180,580 L180,220 A160,160 0 0,1 500,220 L500,580 Z" fill="#FFFDF7" opacity="0.88"/>
+          <path d="M580,580 L580,220 A160,160 0 0,1 900,220 L900,580 Z" fill="#FFFDF7" opacity="0.84"/>
+          <polygon points="180,580 500,580 760,800 320,800" fill="#FFFDF7" opacity="0.45"/>
+          <polygon points="580,580 900,580 1180,800 720,800" fill="#FFFDF7" opacity="0.4"/>
+          <line x1="0" y1="580" x2="1280" y2="580" stroke="#C5BCA8" stroke-width="2"/>
+          <!-- Backlit couple standing calmly -->
+          <ellipse cx="525" cy="405" rx="22" ry="27" fill="#3D3935"/>
+          <path d="M492,438 C510,425 542,425 556,442 L565,595 L488,595 Z" fill="#3D3935"/>
+          <ellipse cx="585" cy="418" rx="20" ry="25" fill="#4E4943"/>
+          <path d="M555,450 C572,438 602,438 616,456 L628,595 L550,595 Z" fill="#6F675C"/>
+        
+  </g>
+</svg>

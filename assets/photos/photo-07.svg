@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#DFDBD2"/>
+      <stop offset="100%" stop-color="#B8B2A6"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FAF8F2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8B2A6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#161614" flood-opacity="0.14"/>
+    </filter>
+    <filter id="filmGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="faintNoise"/>
+    </filter>
+    
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <g filter="url(#filmGrain)">
+    
+          <!-- Wool coats editorial couple -->
+          <rect x="610" y="90" width="220" height="760" fill="#F7F5EE" opacity="0.65"/>
+          <line x1="720" y1="90" x2="720" y2="850" stroke="#D3CEC3" stroke-width="4"/>
+          <!-- Left figure: Charcoal coat -->
+          <ellipse cx="325" cy="340" rx="52" ry="64" fill="#CEAE95"/>
+          <path d="M276,322 C285,265 372,268 376,332 C352,302 296,304 276,322 Z" fill="#232220"/>
+          <path d="M220,430 C260,398 390,398 425,440 L445,1050 L205,1050 Z" fill="#353638"/>
+          <!-- Right figure: Camel coat -->
+          <ellipse cx="525" cy="375" rx="48" ry="60" fill="#D9B9A0"/>
+          <path d="M475,355 C486,300 572,305 576,370 C550,340 500,342 475,355 Z" fill="#2D2520"/>
+          <path d="M425,465 C465,432 585,435 615,480 L640,1050 L410,1050 Z" fill="#B58E63"/>
+          <path d="M510,455 L525,585 L540,455 Z" fill="#F4EFE6"/>
+        
+  </g>
+</svg>

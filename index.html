@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER MORN — Client Gallery · 김서연 &amp; 박도현</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Utility Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar__inner">
+      <a href="#top" class="brand" aria-label="ATELIER MORN 홈으로">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">ATELIER MORN</span>
+        <span class="brand__sub">SEOUL · CLIENT ARCHIVE</span>
+      </a>
+
+      <div class="topbar__actions">
+        <span class="status-pill" title="원본 보관 만료일: 2026.12.27">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span>D-27 · 2026.12.27 만료</span>
+        </span>
+
+        <button type="button" class="btn btn--ghost" id="openPinBtn" title="고객 전용 PIN 잠금 화면 미리보기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>PIN 잠금 체험</span>
+        </button>
+
+        <button type="button" class="btn btn--outline" id="openSelectionBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span>보정 셀렉</span>
+          <span class="badge-count" id="topbarSelectCount">0</span>
+        </button>
+
+        <button type="button" class="btn btn--primary" id="downloadAllBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>전체 다운로드</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Cover Hero -->
+    <section class="hero" aria-labelledby="sessionTitle">
+      <div class="hero__container">
+        <div class="hero__copy">
+          <div class="hero__eyebrow">
+            <span class="mono-tag">SESSION #2026-114</span>
+            <span class="eyebrow-divider">/</span>
+            <span class="mono-tag">PRIVATE DELIVERY</span>
+          </div>
+
+          <h1 class="hero__title" id="sessionTitle">
+            <span class="hero__title-serif">Autumn Light,</span>
+            <span class="hero__title-ko">김서연 · 박도현 님 촬영본</span>
+          </h1>
+
+          <p class="hero__desc">
+            아틀리에 모른에서의 가을 오후 기록을 전달드립니다. 각 사진을 클릭해 고해상도로 확인하고,
+            보정 및 인화를 원하시는 컷에 <strong class="inline-accent">♡ 셀렉</strong>을 표시해 스튜디오로 전달해 주세요.
+          </p>
+
+          <dl class="session-meta">
+            <div class="session-meta__item">
+              <dt>촬영일</dt>
+              <dd class="mono">2026. 11. 24</dd>
+            </div>
+            <div class="session-meta__item">
+              <dt>전달 컷</dt>
+              <dd class="mono" id="totalPhotoMeta">08 FRAMES</dd>
+            </div>
+            <div class="session-meta__item">
+              <dt>포토그래퍼</dt>
+              <dd>한지우 실장</dd>
+            </div>
+            <div class="session-meta__item">
+              <dt>보정 포함</dt>
+              <dd class="mono">UP TO 5 PICKS</dd>
+            </div>
+          </dl>
+
+          <div class="hero__cta">
+            <a href="#gallerySection" class="btn btn--primary btn--lg">
+              <span>사진 전체 감상하기</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn--ghost btn--lg" id="openGuideBtn">
+              <span>셀렉 · 다운로드 안내</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Readymag-inspired Asymmetric Staggered Collage -->
+        <div class="hero__collage" aria-label="대표 하이라이트 프리뷰">
+          <figure class="collage-card collage-card--main" data-photo-id="1">
+            <img src="./assets/photos/photo-01.svg" alt="스튜디오 아이보리 린넨 포트레이트 하이라이트" loading="eager" />
+            <figcaption class="collage-card__meta">
+              <span class="mono">#001</span>
+              <span>STUDIO PORTRAIT</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card collage-card--top-right" data-photo-id="2">
+            <img src="./assets/photos/photo-02.svg" alt="자연광 커플 캔디드 하이라이트" loading="eager" />
+            <figcaption class="collage-card__meta">
+              <span class="mono">#002</span>
+              <span>NATURAL LIGHT</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card collage-card--bottom-right" data-photo-id="3">
+            <img src="./assets/photos/photo-03.svg" alt="흑백 렘브란트 조명 포트레이트 하이라이트" loading="eager" />
+            <figcaption class="collage-card__meta">
+              <span class="mono">#003</span>
+              <span>MONOCHROME</span>
+            </figcaption>
+          </figure>
+
+          <div class="collage-stamp" aria-hidden="true">
+            <span class="mono">CURATED ARCHIVE</span>
+            <span class="mono">35MM &amp; DIGITAL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Filter & View Control Bar -->
+    <section class="gallery-section" id="gallerySection" aria-label="사진 갤러리">
+      <div class="control-bar" id="controlBar">
+        <div class="control-bar__inner">
+          <nav class="set-tabs" id="setTabs" aria-label="촬영 세트 필터">
+            <!-- Populated by app.js -->
+          </nav>
+
+          <div class="control-bar__right">
+            <label class="search-box" aria-label="프레임 번호 또는 키워드 검색">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="#001, 자연광, 흑백..."
+                autocomplete="off"
+              />
+            </label>
+
+            <button
+              type="button"
+              class="filter-toggle"
+              id="onlySelectedToggle"
+              aria-pressed="false"
+            >
+              <span class="filter-toggle__heart" aria-hidden="true">♥</span>
+              <span>셀렉만 보기</span>
+            </button>
+
+            <div class="view-switcher" role="group" aria-label="레이아웃 보기 방식">
+              <button type="button" class="view-btn is-active" data-view="masonry" aria-pressed="true" title="비율 기반 비대칭 Masonry 보기">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="10" rx="1" />
+                  <rect x="14" y="3" width="7" height="6" rx="1" />
+                  <rect x="14" y="13" width="7" height="8" rx="1" />
+                  <rect x="3" y="17" width="7" height="4" rx="1" />
+                </svg>
+                <span>Masonry</span>
+              </button>
+              <button type="button" class="view-btn" data-view="editorial" aria-pressed="false" title="매거진형 비대칭 Editorial 보기">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="12" height="10" rx="1" />
+                  <rect x="17" y="5" width="4" height="8" rx="1" />
+                  <rect x="3" y="15" width="8" height="6" rx="1" />
+                  <rect x="13" y="15" width="8" height="6" rx="1" />
+                </svg>
+                <span>Editorial</span>
+              </button>
+              <button type="button" class="view-btn" data-view="contact" aria-pressed="false" title="밀착 인화지 Contact Sheet 보기">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="8" height="8" rx="1" />
+                  <rect x="13" y="3" width="8" height="8" rx="1" />
+                  <rect x="3" y="13" width="8" height="8" rx="1" />
+                  <rect x="13" y="13" width="8" height="8" rx="1" />
+                </svg>
+                <span>Contact</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Status Line -->
+      <div class="gallery-subbar">
+        <p class="gallery-subbar__count" id="visibleCountText">전체 8장의 사진</p>
+        <p class="gallery-subbar__hint mono">
+          CLICK TO INSPECT · ♥ TO SELECT FOR RETOUCHING · <span class="hide-mobile">KEYS: ← → F Z ESC</span>
+        </p>
+      </div>
+
+      <!-- Gallery Canvas -->
+      <div class="gallery-canvas" id="galleryCanvas" data-view="masonry">
+        <!-- Populated by app.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-state__title">조건에 맞는 사진이 없습니다</p>
+        <p class="empty-state__desc">필터나 검색어를 초기화하고 전체 촬영본을 다시 확인해 보세요.</p>
+        <button type="button" class="btn btn--outline" id="resetFilterBtn">필터 초기화</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Studio Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="brand__name">ATELIER MORN</span>
+        <p>서울시 성동구 서울숲2길 18, 3F · Tue–Sun 10:00–19:00</p>
+      </div>
+      <div class="footer__meta mono">
+        <span>ARCHIVE ID: 2026-114-KSP</span>
+        <span>·</span>
+        <span>CONTACT: hello@ateliermorn.example</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Selection Dock -->
+  <aside class="selection-dock" id="selectionDock" aria-label="선택된 사진 빠른 작업 바" hidden>
+    <div class="selection-dock__thumbs" id="dockThumbs"></div>
+    <div class="selection-dock__info">
+      <strong id="dockCountText">0장 선택됨</strong>
+      <span>보정 기본 5컷 포함</span>
+    </div>
+    <div class="selection-dock__actions">
+      <button type="button" class="btn btn--ghost-light" id="clearSelectionBtn">선택 해제</button>
+      <button type="button" class="btn btn--outline-light" id="dockDownloadBtn">선택 다운로드</button>
+      <button type="button" class="btn btn--clay" id="dockSubmitBtn">보정 셀렉 제출</button>
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox__topbar">
+      <div class="lightbox__meta-left">
+        <span class="mono" id="lightboxFrame">#001 / 008</span>
+        <span class="lightbox__divider">·</span>
+        <span id="lightboxSet">Studio Portrait</span>
+      </div>
+      <div class="lightbox__actions">
+        <button type="button" class="icon-btn" id="lightboxZoomBtn" title="확대/축소 (Z)" aria-label="확대 또는 축소">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            <line x1="11" y1="8" x2="11" y2="14" />
+            <line x1="8" y1="11" x2="14" y2="11" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="lightboxSelectBtn" title="보정 셀렉 토글 (F)" aria-label="보정 셀렉 토글">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="lightboxDownloadBtn" title="현재 사진 다운로드" aria-label="현재 사진 다운로드">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="lightboxCloseBtn" title="닫기 (Esc)" aria-label="라이트박스 닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox__stage">
+      <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrevBtn" aria-label="이전 사진">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox__image-wrap" id="lightboxImageWrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+
+      <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNextBtn" aria-label="다음 사진">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox__bottombar">
+      <div class="lightbox__caption">
+        <h2 id="lightboxTitle"></h2>
+        <p id="lightboxDesc"></p>
+      </div>
+      <div class="lightbox__exif mono" id="lightboxExif"></div>
+    </div>
+  </div>
+
+  <!-- Selection Review & Retouching Drawer -->
+  <div class="drawer-backdrop" id="selectionDrawerBackdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer__header">
+        <div>
+          <span class="mono-tag">RETOUCHING SELECTION</span>
+          <h2 id="drawerTitle">보정 셀렉 목록</h2>
+        </div>
+        <button type="button" class="icon-btn icon-btn--dark" id="closeDrawerBtn" aria-label="드로어 닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer__summary">
+        <span>현재 선택: <strong id="drawerCount">0</strong> / 기본 포함 5컷</span>
+        <span class="mono">예상 소요: 영업일 3~5일</span>
+      </div>
+
+      <div class="drawer__body" id="drawerBody">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="drawer__footer">
+        <div class="drawer__notice" id="submissionReceipt" hidden>
+          <strong>✓ 스튜디오로 셀렉 목록이 전달되었습니다</strong>
+          <p id="submissionSummaryText"></p>
+        </div>
+        <div class="drawer__footer-btns">
+          <button type="button" class="btn btn--outline" id="copySelectionBtn">셀렉 번호 복사</button>
+          <button type="button" class="btn btn--primary" id="confirmSelectionBtn">스튜디오에 셀렉 확정 전송</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Download Modal -->
+  <div class="modal-backdrop" id="downloadModalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+      <div class="modal__header">
+        <div>
+          <span class="mono-tag">ARCHIVE EXPORT</span>
+          <h2 id="downloadModalTitle">사진 다운로드</h2>
+        </div>
+        <button type="button" class="icon-btn icon-btn--dark" id="closeDownloadModalBtn" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal__subtitle" id="downloadScopeText">대상: 전체 8장의 사진</p>
+
+      <div class="resolution-options" role="radiogroup" aria-label="해상도 선택">
+        <label class="resolution-card is-selected">
+          <input type="radio" name="resolution" value="original" checked />
+          <div class="resolution-card__content">
+            <div class="resolution-card__top">
+              <strong>원본 고해상도 (Original)</strong>
+              <span class="mono">6000 × 4000px · 300 DPI</span>
+            </div>
+            <p>대형 인화, 액자 제작, 장기 보관에 적합한 무손실 아카이브 화질입니다.</p>
+          </div>
+        </label>
+
+        <label class="resolution-card">
+          <input type="radio" name="resolution" value="web" />
+          <div class="resolution-card__content">
+            <div class="resolution-card__top">
+              <strong>웹 · 모바일 최적화 (Web Size)</strong>
+              <span class="mono">2048px · sRGB</span>
+            </div>
+            <p>모바일 메신저, 인스타그램 등 SNS 업로드 시 색감 왜곡을 줄인 경량 파일입니다.</p>
+          </div>
+        </label>
+      </div>
+
+      <div class="download-progress" id="downloadProgress" hidden>
+        <div class="download-progress__bar">
+          <div class="download-progress__fill" id="downloadProgressFill"></div>
+        </div>
+        <span class="mono" id="downloadProgressText">아카이브 패키징 준비 중... 0%</span>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="btn btn--outline" id="cancelDownloadBtn">취소</button>
+        <button type="button" class="btn btn--primary" id="startDownloadBtn">다운로드 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client Guide Modal -->
+  <div class="modal-backdrop" id="guideModalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <div class="modal__header">
+        <div>
+          <span class="mono-tag">DELIVERY GUIDE</span>
+          <h2 id="guideModalTitle">갤러리 이용 안내</h2>
+        </div>
+        <button type="button" class="icon-btn icon-btn--dark" id="closeGuideModalBtn" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="guide-list">
+        <li>
+          <strong>1. 보정 셀렉 방법</strong>
+          <p>마음에 드는 사진의 우측 상단 <strong>♡ 버튼</strong>을 누르면 하단 셀렉 바에 담깁니다. 우측 드로어에서 컷별로 원하시는 보정 메모를 남겨 스튜디오로 전송할 수 있습니다.</p>
+        </li>
+        <li>
+          <strong>2. 3가지 보기 모드</strong>
+          <p><code>Masonry</code>는 사진 본래 비율을 살린 감상용, <code>Editorial</code>은 화보형 비대칭 레이아웃, <code>Contact</code>는 프레임 번호와 EXIF를 한눈에 비교하는 셀렉용 보기입니다.</p>
+        </li>
+        <li>
+          <strong>3. 보관 기한 및 백업</strong>
+          <p>전달 링크는 촬영일로부터 <strong>30일간(2026.12.27까지)</strong> 유지됩니다. 만료 전 원본 파일을 PC나 클라우드에 반드시 백업해 주세요.</p>
+        </li>
+      </ul>
+
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" id="confirmGuideBtn">확인했습니다</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Access Gate Overlay -->
+  <div class="pin-gate" id="pinGate" role="dialog" aria-modal="true" aria-labelledby="pinGateTitle" hidden>
+    <div class="pin-gate__card">
+      <span class="mono-tag">ATELIER MORN · PRIVATE LINK</span>
+      <h2 id="pinGateTitle">고객 전용 갤러리 잠금</h2>
+      <p>프라이버시 보호를 위해 촬영 안내 문자에 포함된 4자리 PIN 번호를 입력해 주세요.</p>
+
+      <form id="pinForm" class="pin-form">
+        <input
+          type="password"
+          id="pinInput"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="••••"
+          aria-label="4자리 PIN 입력"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn--primary">잠금 해제</button>
+      </form>
+
+      <p class="pin-gate__hint mono">DEMO PIN: <strong>1130</strong></p>
+      <p class="pin-gate__error" id="pinError" hidden>PIN 번호가 일치하지 않습니다. (데모 번호: 1130)</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

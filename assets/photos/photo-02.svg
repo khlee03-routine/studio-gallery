@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#E6DDD0"/>
+      <stop offset="100%" stop-color="#BFA992"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFF6E5" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#BFA992" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#161614" flood-opacity="0.14"/>
+    </filter>
+    <filter id="filmGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="faintNoise"/>
+    </filter>
+    
+          <linearGradient id="sunWash" x1="0" y1="0" x2="1" y2="0.8">
+            <stop offset="0%" stop-color="#FFF7E4" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#BFA992" stop-opacity="0.1"/>
+          </linearGradient>
+        
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g filter="url(#filmGrain)">
+    
+          <!-- Sheer curtains golden afternoon -->
+          <rect x="0" y="0" width="420" height="900" fill="#F9F4EA" opacity="0.72"/>
+          <path d="M90,0 Q130,450 85,900 M190,0 Q235,450 185,900 M295,0 Q330,450 285,900" stroke="#E5DAC8" stroke-width="22" fill="none" opacity="0.55"/>
+          <polygon points="320,0 1200,0 1200,900 180,900" fill="url(#sunWash)" opacity="0.5"/>
+          <!-- Couple silhouettes leaning warmly -->
+          <ellipse cx="555" cy="355" rx="64" ry="78" fill="#C9A58B"/>
+          <path d="M498,340 C505,275 612,280 618,350 C605,322 520,322 498,340 Z" fill="#282320"/>
+          <path d="M450,455 C485,420 620,425 650,470 L665,900 L430,900 Z" fill="#373634"/>
+          <ellipse cx="705" cy="395" rx="58" ry="72" fill="#D6B59C"/>
+          <path d="M648,370 C660,310 765,318 766,395 C750,360 675,355 648,370 Z" fill="#322B26"/>
+          <path d="M610,490 C650,455 765,460 795,510 L820,900 L590,900 Z" fill="#EFE8DC"/>
+        
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#F1ECE1"/>
+      <stop offset="100%" stop-color="#D8CEBC"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#D8CEBC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#161614" flood-opacity="0.14"/>
+    </filter>
+    <filter id="filmGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="faintNoise"/>
+    </filter>
+    
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg)"/>
+  <g filter="url(#filmGrain)">
+    
+          <!-- Linen dress folds & botanical cosmos detail -->
+          <path d="M0,460 Q480,390 1000,520 L1000,1000 L0,1000 Z" fill="#F8F5EE"/>
+          <path d="M80,620 Q460,540 940,680" stroke="#E4DDD0" stroke-width="18" fill="none" opacity="0.6"/>
+          <!-- Stems -->
+          <path d="M470,790 Q495,560 440,390 M505,790 Q510,540 535,340 M530,790 Q545,580 610,415" stroke="#6E7D64" stroke-width="5" fill="none"/>
+          <!-- White cosmos petals -->
+          <g transform="translate(440,390)">
+            <ellipse cx="0" cy="-36" rx="18" ry="34" fill="#FFFFFF" opacity="0.95"/>
+            <ellipse cx="34" cy="-12" rx="34" ry="18" fill="#FFFFFF" opacity="0.92"/>
+            <ellipse cx="22" cy="30" rx="20" ry="32" transform="rotate(-25 22 30)" fill="#FAF8F4"/>
+            <ellipse cx="-24" cy="28" rx="20" ry="32" transform="rotate(25 -24 28)" fill="#FAF8F4"/>
+            <ellipse cx="-34" cy="-12" rx="34" ry="18" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="0" cy="0" r="14" fill="#D4AC57"/>
+          </g>
+          <g transform="translate(540,330) scale(0.85)">
+            <ellipse cx="0" cy="-36" rx="18" ry="34" fill="#FFFFFF"/>
+            <ellipse cx="34" cy="-12" rx="34" ry="18" fill="#FAF8F4"/>
+            <ellipse cx="22" cy="30" rx="20" ry="32" fill="#FFFFFF"/>
+            <ellipse cx="-24" cy="28" rx="20" ry="32" fill="#FAF8F4"/>
+            <ellipse cx="-34" cy="-12" rx="34" ry="18" fill="#FFFFFF"/>
+            <circle cx="0" cy="0" r="13" fill="#CFA349"/>
+          </g>
+          <g transform="translate(610,420) scale(0.72)">
+            <ellipse cx="0" cy="-34" rx="16" ry="30" fill="#FFFFFF"/>
+            <ellipse cx="30" cy="-10" rx="30" ry="16" fill="#FAF8F4"/>
+            <ellipse cx="20" cy="26" rx="18" ry="28" fill="#FFFFFF"/>
+            <ellipse cx="-20" cy="26" rx="18" ry="28" fill="#FAF8F4"/>
+            <ellipse cx="-30" cy="-10" rx="30" ry="16" fill="#FFFFFF"/>
+            <circle cx="0" cy="0" r="12" fill="#D4AC57"/>
+          </g>
+          <!-- Gentle hands framing stems -->
+          <path d="M350,650 C410,615 470,635 505,675 C465,710 400,720 345,705 Z" fill="#DEC0AA" opacity="0.94"/>
+          <path d="M655,670 C595,635 535,650 500,690 C545,725 605,730 660,715 Z" fill="#D6B69F" opacity="0.94"/>
+        
+  </g>
+</svg>

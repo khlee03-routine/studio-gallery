@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#E2DED6"/>
+      <stop offset="100%" stop-color="#A7A298"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FCFAF5" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A7A298" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#161614" flood-opacity="0.14"/>
+    </filter>
+    <filter id="filmGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="faintNoise"/>
+    </filter>
+    
+          <linearGradient id="veilGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#9E998F" stop-opacity="0.28"/>
+          </linearGradient>
+        
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g filter="url(#filmGrain)">
+    
+          <!-- Satin dress & sheer veil motion monochrome-warm study -->
+          <path d="M180,900 C250,560 440,340 620,240 C780,150 980,220 1120,420 L1200,900 Z" fill="url(#veilGrad)" opacity="0.8"/>
+          <path d="M320,900 C390,620 530,420 710,330 C860,255 1010,360 1090,610" stroke="#FFFFFF" stroke-width="16" fill="none" opacity="0.38"/>
+          <path d="M260,900 C350,650 510,470 720,400 C880,345 990,460 1040,740" stroke="#F4F1EA" stroke-width="9" fill="none" opacity="0.5"/>
+          <ellipse cx="590" cy="310" rx="58" ry="70" fill="#C9C4BA"/>
+          <path d="M542,290 C555,232 642,238 648,305 C625,274 565,276 542,290 Z" fill="#2A2927"/>
+        
+  </g>
+</svg>
